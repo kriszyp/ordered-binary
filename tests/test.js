@@ -38,6 +38,14 @@ suite('key buffers', () => {
     assert.strictEqual(fromBufferKey(toBufferKey(-0.00005032)), -0.00005032)
     assert.strictEqual(fromBufferKey(toBufferKey(0.00000000000000000000000005431)), 0.00000000000000000000000005431)
   })
+  test('negative zero is encoded as zero', () => {
+    assert.deepEqual(toBufferKey(-0), toBufferKey(0))
+    assert.deepEqual(toBufferKey([-0, 'a']), toBufferKey([0, 'a']))
+    assert.strictEqual(fromBufferKey(toBufferKey(-0)), 0)
+    assert.deepEqual(fromBufferKey(toBufferKey([-0, 'a'])), [0, 'a'])
+    assertBufferComparison(toBufferKey(-1), toBufferKey(-0))
+    assertBufferComparison(toBufferKey(-0), toBufferKey(1))
+  })
   test('within buffer equivalence', () => {
     let buffer = Buffer.alloc(1024, 0xff);
     let length = writeKey(2002225, buffer, 0);
