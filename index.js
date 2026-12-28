@@ -79,7 +79,7 @@ export function writeKey(key, target, position, inSequence) {
 		}
 		break
 	case 'number':
-		float64Array[0] = key
+		float64Array[0] = key + 0 // -0 + 0 is 0, so negative zero is encoded as zero
 		let lowInt = int32Array[lowIdx]
 		let highInt = int32Array[highIdx]
 		let length
